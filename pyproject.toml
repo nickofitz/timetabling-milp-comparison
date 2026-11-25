@@ -8,7 +8,7 @@ dependencies = [
     "academic-timetabling-demo",
     "highspy",
     "ortools",
-    "pulp[cbc]",
+    "pulp",
     "pyomo",
 ]
 
@@ -17,6 +17,15 @@ dev = [
     "pytest",
     "ruff",
 ]
+# CBC solo lo usa la comparación local. Pesa unos 550 MB y no cabe en una función de
+# Vercel, así que no es dependencia del paquete: quien instala timetabling-milp no lo
+# recibe, y `uv sync` en este repositorio sí lo instala.
+comparison = [
+    "pulp[cbc]",
+]
+
+[tool.uv]
+default-groups = ["dev", "comparison"]
 
 [tool.uv.sources]
 # El MVP original es un submódulo de git fijado a un commit: aporta datos, prefiltro SQL,

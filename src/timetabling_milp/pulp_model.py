@@ -2,7 +2,8 @@
 
 PuLP es un modelador más directo: el problema se arma sumando expresiones a un
 `LpProblem`. No tiene conjuntos ni parámetros propios; los índices son estructuras de
-Python. Desde PuLP 4, CBC ya no viene incluido: se instala con el extra `pulp[cbc]`.
+Python. Desde PuLP 4, CBC ya no viene incluido: se instala con el extra `pulp[cbc]`, que
+este repositorio declara en el grupo `comparison` y no como dependencia del paquete.
 """
 
 import time
@@ -28,7 +29,10 @@ def _solver(name: str, options: SolverOptions) -> pulp.LpSolver:
     if name == "highs":
         return pulp.HiGHS(random_seed=options.random_seed, **common)
     if name == "cbc":
-        return pulp.COIN_CMD(randomSeed=options.random_seed, **common)
+        solver = pulp.COIN_CMD(randomSeed=options.random_seed, **common)
+        if not solver.available():
+            raise RuntimeError("CBC no está instalado: `uv sync` instala el grupo comparison")
+        return solver
     raise ValueError(f"solver desconocido: {name}")
 
 

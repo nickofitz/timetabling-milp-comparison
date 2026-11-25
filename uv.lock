@@ -416,15 +416,19 @@ wheels = [
 name = "timetabling-milp"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["comparison", "dev"]
 dependencies = [
     { name = "academic-timetabling-demo" },
     { name = "highspy" },
     { name = "ortools" },
-    { name = "pulp", extra = ["cbc"] },
+    { name = "pulp" },
     { name = "pyomo" },
 ]
 
 [package.dev-dependencies]
+comparison = [
+    { name = "pulp", extra = ["cbc"] },
+]
 dev = [
     { name = "pytest" },
     { name = "ruff" },
@@ -435,11 +439,12 @@ requires-dist = [
     { name = "academic-timetabling-demo", editable = "vendor/academic-timetabling-demo" },
     { name = "highspy" },
     { name = "ortools" },
-    { name = "pulp", extras = ["cbc"] },
+    { name = "pulp" },
     { name = "pyomo" },
 ]
 
 [package.metadata.requires-dev]
+comparison = [{ name = "pulp", extras = ["cbc"] }]
 dev = [
     { name = "pytest" },
     { name = "ruff" },

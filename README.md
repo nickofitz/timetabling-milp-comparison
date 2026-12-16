@@ -11,6 +11,8 @@ No reimplementa nada del original: lo incluye como submódulo de git fijado a un
 (`vendor/academic-timetabling-demo`) y lo usa como dependencia de solo lectura: datos,
 prefiltro SQL, modelo CP-SAT de referencia, heurística voraz y auditor independiente.
 
+Ambos modelos se pueden usar desde el navegador en [timetabling-web](https://github.com/nickofitz/timetabling-web).
+
 ## El modelo
 
 Tras el prefiltro SQL del MVP, cada sección `s` tiene un conjunto `A_s` de alternativas
@@ -58,7 +60,8 @@ problem += pulp.lpSum(x[a] for a in alternatives) == 1, f"assignment_{index}"
 Requiere [uv](https://docs.astral.sh/uv/). El original viene como submódulo:
 
 ```
-git clone --recurse-submodules <URL de este repositorio>
+git clone --recurse-submodules https://github.com/nickofitz/timetabling-milp-comparison.git
+cd timetabling-milp-comparison
 uv sync
 uv run pytest
 uv run python -m timetabling_milp.compare --out docs/comparacion.md
